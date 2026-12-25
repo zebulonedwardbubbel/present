@@ -1,60 +1,108 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boldog Karácsonyt!<3</title>
-    <style></style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boldog Karácsonyt! ❤️</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{
+  font:400 clamp(1.1rem,1rem + .6vw,1.35rem)/1.6 Nunito,system-ui,sans-serif;
+  text-align:center;color:#f4f8ff;
+  background:linear-gradient(#0a1229,#1c3559 45%,#31597f calc(100% - 50rem),#eaf2f9 calc(100% - 17rem),#fff);
+}
+main,footer{max-width:85ch;margin:auto;padding:0 1rem}
+section{padding-block:12vh}
+section:first-child{min-height:100svh;display:grid;place-content:center;gap:1rem}
+h1,h2{font-weight:800;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.6rem,10vw,5.5rem)}
+h2{font-size:clamp(2rem,7vw,3.5rem)}
+.emoji{font-size:2.5rem;letter-spacing:.3em}
+a{color:#ffd98a;text-underline-offset:.2em}
+.gallery{display:grid;gap:.75rem;padding-block:4vh}
+img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.5rem}
+footer{color:#14263f;padding-block:8rem 4rem}
+footer p+p{font-size:3rem}
+
+@media (min-width:40rem){
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .town img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+}
+@media (min-width:60rem){
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .town img:first-child{grid-column:auto;aspect-ratio:4/3}
+  .house img:first-child{grid-column:span 2;aspect-ratio:auto;height:100%}
+}
+
+/* snow: two layers of dots, each moving down by exactly one tile */
+body::before,body::after{
+  content:"";position:fixed;inset:-600px 0 0;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(3px 3px at 40px 70px,#fff 50%,#0000),
+    radial-gradient(2px 2px at 190px 260px,#fffc 50%,#0000),
+    radial-gradient(2.5px 2.5px at 110px 430px,#fffd 50%,#0000),
+    radial-gradient(1.5px 1.5px at 260px 540px,#fffa 50%,#0000);
+  background-size:300px 600px;
+}
+body::after{background-size:200px 600px;opacity:.5}
+
+@media (prefers-reduced-motion:no-preference){
+  body::before{animation:snow 18s linear infinite}
+  body::after{animation:snow 30s linear infinite}
+  @supports (animation-timeline:view()){
+    section:not(:first-child)>:not(.gallery),.gallery img,h2,footer p{
+      animation:reveal linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 80%;
+    }
+  }
+}
+@keyframes snow{to{transform:translateY(600px)}}
+@keyframes reveal{from{opacity:0;translate:0 1.5rem}}
+</style>
 </head>
 <body>
-    <header>
-    </header>
-    <main>
-        <section class="section1">
-            <div class="l-container">
-                <p>Boldog Karácsonyt!</p>
-                <span>{emojies: christmas tree, gift box, heart}</span>
-            </div>
-        </section>
-        <section>
-            <div class="l-container">
-                <p>Közös ajándékunk a család számára...</p>
-            </div>
-        </section>
-        <section>
-            <div class="l-container">
-                {image teaser, using the image from the assets folder, starting with the 3 non numeric file named assets, about the town}
-            </div>
-        </section>
-        <section>
-            <div class="l-container">
-                <p>Zebegény, 2. rész!</p>
-                <!-- we had a trip back in 5 years in the same town, this would be another one at the same place -->
-            </div>
-        <section>
-            <!--details section about the booked property, time, date, location, etc.-->
-            <div class="l-container">
-                <p>Lokáció: <a href="https://www.booking.com/hotel/hu/zebregeny-vendeghaz.hu.html">ZebRegény Vendégház</a></p>
-                <p>Időpont: 2027. május 07-09.</p>
-            </div>
-        </section>
-        <section>
-            <div class="l-container">
-                {image gallery about the accomodation, using the images from the assets folder, starting with the 3 non numeric file named assets}
-            </div>
-        </section>
-        <section>
-            <div class="l-container">
-            <span style="font-size: 18px;">Puszi: Adrika, Hédi & Szabi</span>
-            <p style="font-size: 48px;">❤️</p>
-            </div>
-        </section>
-    </main>
-    <footer>
-        <div class="l-container">
-        </div>
-    </footer>
-    <script src="script.js"></script>
+<main>
+  <section>
+    <h1>Boldog Karácsonyt!</h1>
+    <p class="emoji" aria-hidden="true">🎄🎁❤️</p>
+  </section>
+
+  <section>
+    <p>Közös ajándékunk a család számára…</p>
+  </section>
+
+  <section class="gallery town">
+    <img src="img/foto-toth-judit-6707bf3f-16744302.jpg" alt="A falu a templomtoronnyal és a Dunával">
+    <img src="img/foto-toth-judit-bf5bc7c9-16744324.jpg" alt="Dunapart fákkal" loading="lazy">
+    <img src="img/majus_vege_208jpg-ed744040-20481805.jpg" alt="A Duna és a túlparti hegyek" loading="lazy">
+  </section>
+
+  <section>
+    <h2>Zebegény, 2. rész!</h2>
+  </section>
+
+  <section>
+    <p>Lokáció: <a href="https://www.booking.com/hotel/hu/zebregeny-vendeghaz.hu.html">ZebRegény Vendégház</a></p>
+    <p>Időpont: 2027. május 07–09.</p>
+  </section>
+
+  <section class="gallery house">
+    <img src="img/924931835.jpg" alt="Szauna és dézsa esti fényben" loading="lazy">
+    <img src="img/504198988.jpg" alt="Hinta a kertben" loading="lazy">
+    <img src="img/799237368.jpg" alt="Kert és terasz" loading="lazy">
+    <img src="img/504212333.jpg" alt="Kőoszlopos pihenő a kertben" loading="lazy">
+    <img src="img/38861173.jpg" alt="Konyha és étkező" loading="lazy">
+    <img src="img/12996195.jpg" alt="Hálószoba" loading="lazy">
+    <img src="img/41428308.jpg" alt="Tetőtéri hálószoba" loading="lazy">
+    <img src="img/504198951.jpg" alt="Az udvar este" loading="lazy">
+  </section>
+</main>
+<footer>
+  <p>Puszi: Adrika, Hédi &amp; Szabi</p>
+  <p aria-hidden="true">❤️</p>
+</footer>
 </body>
 </html>
